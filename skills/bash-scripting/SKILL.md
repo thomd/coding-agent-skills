@@ -213,3 +213,25 @@ hexToAscii() {
 ```
 
 </validation>
+
+## Bash Completion Scripts
+
+Bash completion scripts resides in a subfolder `bash_completion.d` within the project. A `Makefile` installs the bash completion scripts alongside the script
+itself into `$(HOME)/etc/bash_completion.d`.
+
+Simple example:
+
+```
+#!/usr/bin/env bash
+
+_name-of-script_completions() {
+    local cur prev
+    COMPREPLY=()
+    cur="${COMP_WORDS[COMP_CWORD]}"
+    prev="${COMP_WORDS[COMP_CWORD-1]}"
+
+    COMPREPLY=($(compgen -W "-h -a -b -c" -- ${cur}))
+}
+
+complete -F _name-of-script_completions name-of-script
+```
